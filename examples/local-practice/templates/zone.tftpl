@@ -1,0 +1,14 @@
+$ORIGIN ${zone}.
+$TTL ${default_ttl}
+@ IN SOA ns1.${zone}. hostmaster.${zone}. (
+    ${serial} ; serial
+    3600 ; refresh
+    600 ; retry
+    604800 ; expire
+    300 ; negative-cache TTL
+)
+@ IN NS ns1.${zone}.
+ns1 IN A 127.0.0.1
+%{ for l in lines ~}
+${l.name} ${l.ttl} IN ${l.type} ${l.target}
+%{ endfor ~}

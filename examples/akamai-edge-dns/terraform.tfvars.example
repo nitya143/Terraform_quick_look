@@ -1,0 +1,57 @@
+# Copy to terraform.tfvars and adjust.
+group_name = "My Group"
+zone_name  = "example.com"
+
+records = {
+  apex-a = {
+    name    = "@"
+    type    = "A"
+    ttl     = 300
+    targets = ["192.0.2.10", "192.0.2.11"]
+  }
+
+  # Website delivered through the Akamai CDN: CNAME to the edge hostname.
+  www-cname = {
+    name    = "www"
+    type    = "CNAME"
+    ttl     = 300
+    targets = ["www.example.com.edgekey.net."]
+  }
+
+  api-a = {
+    name    = "api"
+    type    = "A"
+    ttl     = 60
+    targets = ["198.51.100.20"]
+  }
+
+  # MX target format: "<preference> <mail server>."
+  apex-mx = {
+    name    = "@"
+    type    = "MX"
+    ttl     = 3600
+    targets = ["10 mx1.example.com.", "20 mx2.example.com."]
+  }
+
+  # TXT values must include their own double quotes.
+  apex-txt = {
+    name    = "@"
+    type    = "TXT"
+    ttl     = 3600
+    targets = ["\"v=spf1 include:_spf.example.net -all\""]
+  }
+
+  dmarc-txt = {
+    name    = "_dmarc"
+    type    = "TXT"
+    ttl     = 3600
+    targets = ["\"v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com\""]
+  }
+
+  apex-caa = {
+    name    = "@"
+    type    = "CAA"
+    ttl     = 3600
+    targets = ["0 issue \"letsencrypt.org\""]
+  }
+}
